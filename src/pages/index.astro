@@ -1,0 +1,210 @@
+---
+import Layout from "../layouts/Layout.astro";
+import HeroHome from "../components/HeroHome.astro";
+import TextMarquee from "../components/TextMarquee.astro";
+import GalleryText from "../components/GalleryText.astro";
+import Faqs from "../components/Faqs.astro";
+import StepsTimeline from "../components/StepsTimeline.astro";
+import Plans from "../components/Plans.astro";
+import Statements from "../components/Statements.astro";
+import Introducing from "../components/Introducing.astro";
+import GL from "../components/GL.astro";
+import GLPlaces from "../components/GlPlaces.astro";
+
+const marqueeTexts = [
+  "Landing pages",
+  "Sistemas a medida",
+  "Apps multiplataforma",
+  "SAT + RENAPO",
+  "Automatización con n8n",
+  "Chatbots e IA",
+];
+---
+
+<Layout
+  title="Treetech Solutions | Desarrollo web, apps, automatización e IA"
+  description="Treetech Solutions crea landing pages, sistemas, plataformas, apps móviles, integraciones con APIs del gobierno mexicano, automatización con n8n, chatbots, IA y consultoría tecnológica."
+>
+  <section id="inicio">
+    <HeroHome
+      title="Tecnología que conecta cada rama de tu negocio."
+      subtitle="En Treetech Solutions construimos landing pages, sistemas, plataformas, apps móviles multiplataforma, integraciones con APIs del gobierno mexicano como RENAPO, SAT y facturación, además de automatizaciones con n8n, chatbots, IA y consultoría tecnológica."
+      cta={{
+        title: "Impulsa tu proyecto",
+        url: "#contacto",
+      }}
+    />
+  </section>
+
+  <section id="nosotros">
+    <Introducing
+      title="Una sola raíz, múltiples soluciones digitales"
+      text="Como un árbol que conecta distintas ramas, unimos estrategia, diseño y desarrollo para resolver necesidades reales de negocio: presencia digital, operación interna, automatización, integraciones complejas y crecimiento tecnológico sostenible."
+      cta={{
+        title: "Ver servicios",
+        url: "#servicios",
+      }}
+    />
+  </section>
+
+  <section id="proceso">
+    <StepsTimeline
+      title="Cómo trabajamos"
+      items={[
+        {
+          title: "Entendemos tu operación",
+          text: "Analizamos tus objetivos, tus procesos y los puntos donde hoy estás perdiendo tiempo, ventas o visibilidad.",
+        },
+        {
+          title: "Diseñamos la solución correcta",
+          text: "Definimos si necesitas una landing, un sistema, una app, una automatización o una integración específica para que la tecnología sí sume valor.",
+        },
+        {
+          title: "Implementamos y escalamos",
+          text: "Desarrollamos, conectamos herramientas, automatizamos tareas y dejamos una base lista para crecer contigo.",
+        },
+      ]}
+    />
+  </section>
+
+  <section id="servicios">
+    <GalleryText
+      title="Desarrollo a la medida para crecer sin fricción"
+      text="Creamos soluciones digitales enfocadas en resultados: más conversión, mejores procesos, menos trabajo manual y una operación más inteligente para tu empresa o startup."
+      cta={{
+        title: "Solicitar propuesta",
+        url: "#contacto",
+      }}
+      images={[
+        {
+          alt: "Landing pages de alto impacto",
+          src: "/image-1.jpg",
+          width: 6000,
+          height: 4000,
+        },
+        {
+          alt: "Plataformas y apps a medida",
+          src: "/image-2.jpg",
+          width: 2689,
+          height: 4032,
+        },
+        {
+          alt: "Automatización, chatbots e inteligencia artificial",
+          src: "/image-3.jpg",
+          width: 3734,
+          height: 5359,
+        },
+      ]}
+      marqueeTexts={marqueeTexts}
+    />
+  </section>
+
+  <Statements
+    items={[
+      {
+        title: "Una sola raíz, muchas ramas",
+        text: "No nos limitamos a una sola solución: conectamos diseño, desarrollo, automatización e inteligencia artificial bajo una misma visión.",
+      },
+      {
+        title: "Integramos lo que otros separan",
+        text: "Desde APIs gubernamentales y facturación hasta n8n, chatbots y sistemas internos, hacemos que todo trabaje en conjunto.",
+      },
+      {
+        title: "Tecnología pensada para resultados",
+        text: "Construimos herramientas útiles, escalables y enfocadas en vender más, ahorrar tiempo y mejorar la operación de tu negocio.",
+      },
+    ]}
+  />
+
+  <TextMarquee class="marquee" texts={marqueeTexts} />
+
+  <section id="soluciones">
+    <Plans
+      title="Soluciones principales"
+      subtitle="Cada proyecto se cotiza a medida según tus objetivos, pero estas son las áreas donde Treetech Solutions genera mayor impacto."
+      items={[
+        {
+          title: "Presencia & Conversión",
+          price: {
+            amount: "01",
+            duration: "servicio",
+          },
+          link: {
+            title: "Quiero esta solución",
+            url: "#contacto",
+          },
+          features: [
+            { title: "Landing pages orientadas a conversión" },
+            { title: "Sitios corporativos y branding digital" },
+            { title: "UX/UI clara y moderna" },
+            { title: "Optimización técnica y rendimiento" },
+            { title: "Integración con formularios y CRM" },
+          ],
+        },
+        {
+          title: "Sistemas, IA & Automatización",
+          price: {
+            amount: "02",
+            duration: "servicio",
+          },
+          link: {
+            title: "Agendar asesoría",
+            url: "#contacto",
+          },
+          features: [
+            { title: "Sistemas y plataformas web a medida" },
+            { title: "Apps móviles multiplataforma" },
+            { title: "RENAPO, SAT y facturación electrónica" },
+            { title: "Automatizaciones con n8n" },
+            { title: "Chatbots, IA y consultoría tecnológica" },
+          ],
+        },
+      ]}
+    />
+  </section>
+
+  <section id="contacto">
+    <Faqs
+      title="Preguntas frecuentes"
+      mobileTitle="FAQs"
+      subtitle="Te respondemos lo más importante antes de arrancar tu proyecto."
+      items={[
+        {
+          question: "¿Trabajan soluciones a medida o solo paquetes?",
+          answer:
+            "Trabajamos a medida. Partimos de tu objetivo y proponemos la solución más adecuada, desde una landing puntual hasta un sistema completo con automatizaciones e integraciones.",
+        },
+        {
+          question: "¿Pueden integrar servicios del gobierno mexicano y facturación?",
+          answer:
+            "Sí. Podemos conectar procesos con APIs y servicios como RENAPO, SAT y flujos relacionados con facturación electrónica, según los requerimientos técnicos de tu operación.",
+        },
+        {
+          question: "¿Desarrollan tanto sitios como plataformas y apps?",
+          answer:
+            "Sí. Diseñamos y desarrollamos landing pages, sitios corporativos, sistemas internos, plataformas web y aplicaciones móviles multiplataforma.",
+        },
+        {
+          question: "¿Pueden automatizar procesos con n8n, bots e IA?",
+          answer:
+            "Claro. Automatizamos tareas repetitivas, conectamos herramientas, creamos chatbots y sumamos inteligencia artificial para acelerar atención, ventas y operación.",
+        },
+        {
+          question: "¿También ofrecen consultoría tecnológica?",
+          answer:
+            "Sí. Si aún no tienes claro qué construir, te ayudamos a definir la ruta técnica y de negocio para invertir mejor en tecnología.",
+        },
+      ]}
+    />
+  </section>
+
+  <GL />
+  <GLPlaces />
+</Layout>
+
+<style>
+  .marquee {
+    padding: 2rem 0;
+    z-index: 9;
+  }
+</style>
