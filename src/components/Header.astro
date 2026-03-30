@@ -6,12 +6,13 @@ import type { Link } from "../types";
 interface Props {
   logoUrl: string;
   logoAlt: string;
+  logoSrc?: string;
   links: Link[];
   link1?: Link;
   link2?: Link;
 }
 
-const { logoUrl, logoAlt, link1, link2, links } = Astro.props;
+const { logoUrl, logoAlt, logoSrc, link1, link2, links } = Astro.props;
 ---
 
 <header>
@@ -19,8 +20,16 @@ const { logoUrl, logoAlt, link1, link2, links } = Astro.props;
     <div class="inner u-container">
       <div class="wrapper">
         <a class="logo" href={logoUrl}>
-          <Logo />
-          <span class="brand-name" aria-hidden="true">{logoAlt}</span>
+          {
+            logoSrc ? (
+              <img class="logo-image" src={logoSrc} alt="" loading="eager" decoding="async" />
+            ) : (
+              <>
+                <Logo />
+                <span class="brand-name" aria-hidden="true">{logoAlt}</span>
+              </>
+            )
+          }
           <span class="u-sr-only">{logoAlt}</span>
         </a>
 
@@ -134,6 +143,11 @@ const { logoUrl, logoAlt, link1, link2, links } = Astro.props;
     align-items: center;
     gap: 0.7rem;
     text-decoration: none;
+    padding: 0.45rem 0.8rem;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 30px rgba(var(--rgb-brand-1), 0.12);
+    backdrop-filter: blur(12px);
 
     svg {
       width: 2.4rem;
@@ -145,6 +159,19 @@ const { logoUrl, logoAlt, link1, link2, links } = Astro.props;
         fill: currentcolor;
         stroke: currentcolor;
       }
+    }
+  }
+
+  .logo-image {
+    height: 3.9rem;
+    width: auto;
+    max-width: min(16rem, 48vw);
+    display: block;
+    object-fit: contain;
+
+    @media (--mq-phone) {
+      height: 3rem;
+      max-width: 12rem;
     }
   }
 

@@ -6,9 +6,23 @@ interface Props {
   title: string;
   subtitle?: string;
   cta?: Link;
+  secondaryCta?: Link;
+  logoSrc?: string;
+  logoAlt?: string;
+  eyebrow?: string;
+  highlights?: string[];
 }
 
-const { title, subtitle, cta } = Astro.props;
+const {
+  title,
+  subtitle,
+  cta,
+  secondaryCta,
+  logoSrc,
+  logoAlt = "",
+  eyebrow,
+  highlights = [],
+} = Astro.props;
 ---
 
 <div class="sy-hero-home">
@@ -16,15 +30,27 @@ const { title, subtitle, cta } = Astro.props;
   <div class="u-container container">
     <div class="inner">
       <div class="content">
-        <h1 class="u-heading title" data-sy-reveal="words">{title}</h1>
         {
-          subtitle ? (
-            <p class="u-text subtitle" data-sy-reveal="lines">
-              {subtitle}
-            </p>
+          logoSrc ? (
+            <div class="logo-panel">
+              <img class="hero-logo" src={logoSrc} alt={logoAlt} loading="eager" decoding="async" />
+            </div>
           ) : null
         }
-        {cta ? <Button {...cta} arrow class="cta" /> : null}
+        {eyebrow ? <p class="eyebrow">{eyebrow}</p> : null}
+        <h1 class="u-heading title">{title}</h1>
+        {subtitle ? <p class="u-text subtitle">{subtitle}</p> : null}
+        {
+          highlights.length ? (
+            <ul class="highlights u-text">
+              {highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          ) : null
+        }
+        <div class="actions">
+          {cta ? <Button {...cta} arrow class="cta" revealable={false} /> : null}
+          {secondaryCta ? <Button {...secondaryCta} class="cta-alt" color="primary-alt" revealable={false} /> : null}
+        </div>
       </div>
       <div data-gl-place></div>
     </div>
@@ -49,38 +75,18 @@ const { title, subtitle, cta } = Astro.props;
     }
 
     &:before {
-      background: linear-gradient(
-        40deg,
-        var(--color-bg) 0%,
-        2.76008%,
-        rgb(255, 237, 220) 5.52017%,
-        9.87983%,
-        rgb(252, 221, 187) 14.2395%,
-        17.7994%,
-        rgb(248, 190, 160) 21.3592%,
-        24.4337%,
-        rgb(240, 168, 150) 27.5081%,
-        30.2589%,
-        rgb(231, 150, 151) 33.0097%,
-        35.5987%,
-        rgb(222, 136, 162) 38.1877%,
-        40.7767%,
-        rgb(211, 132, 177) 43.3657%,
-        46.6019%,
-        rgb(200, 136, 198) 49.8382%,
-        53.3981%,
-        rgb(198, 155, 219) 56.9579%,
-        60.356%,
-        rgb(203, 181, 234) 63.754%,
-        67.475%,
-        rgb(213, 201, 242) 71.196%,
-        75.0531%,
-        rgb(224, 220, 248) 78.9101%,
-        83.5457%,
-        rgb(242, 241, 255) 88.1812%,
-        94.0906%,
-        var(--color-bg) 100%
-      );
+      background:
+        radial-gradient(circle at top left, rgba(var(--rgb-brand-4), 0.95) 0%, transparent 34%),
+        radial-gradient(circle at 85% 20%, rgba(var(--rgb-brand-1), 0.18) 0%, transparent 28%),
+        linear-gradient(
+          135deg,
+          var(--color-bg) 0%,
+          rgb(245, 251, 255) 18%,
+          rgb(232, 246, 253) 40%,
+          rgb(220, 241, 250) 62%,
+          rgb(237, 249, 253) 82%,
+          var(--color-bg) 100%
+        );
       background-position: center;
       mask: linear-gradient(0deg, rgba(0, 0, 0, 0) 1%, rgba(0, 0, 0, 1) 100%);
     }
@@ -94,60 +100,126 @@ const { title, subtitle, cta } = Astro.props;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    padding: 9rem 0 10rem;
+    justify-content: center;
+    padding: 5rem 0 2.5rem;
     position: relative;
     z-index: 1;
-    min-height: 100vh;
+    min-height: auto;
+  }
 
-    @media (--mq-tablet) {
-      flex-direction: column;
-      align-items: flex-start;
+  .content {
+    max-width: 56rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    gap: 0.6rem;
+  }
+
+  .logo-panel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 0.2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(var(--rgb-brand-1), 0.18);
+    box-shadow: 0 14px 34px rgba(var(--rgb-brand-1), 0.12);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero-logo {
+    display: block;
+    height: 2.5rem;
+    width: auto;
+    max-width: min(12rem, 62vw);
+    object-fit: contain;
+
+    @media (--mq-phone) {
+      height: 2.1rem;
     }
   }
 
-  .title {
-    --fs: 4.5rem;
-    --lh: 1;
-    max-width: 5.7em;
+  .eyebrow {
+    --fs: var(--font-size-sm);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(var(--rgb-brand-1), 0.1);
+    color: var(--color-brand-5);
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+  }
 
-    @media (--mq-phone) {
-      --fs: 3.5rem;
-    }
+  .title {
+    --fs: clamp(2.8rem, 7vw, 4.6rem);
+    --lh: 0.95;
+    max-width: 12ch;
+    margin: 0;
+    background: linear-gradient(
+      90deg,
+      var(--color-brand-5) 0%,
+      var(--color-brand-1) 55%,
+      #68c9ff 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-wrap: balance;
   }
 
   .subtitle {
     --fs: var(--font-size-lg);
-    max-width: 25em;
-    margin-top: 1.5rem;
+    max-width: 29em;
+    margin-top: 0.6rem;
+    padding: 1rem 1.1rem;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(var(--rgb-brand-1), 0.14);
+    border-radius: 1rem;
+    box-shadow: 0 12px 30px rgba(var(--rgb-brand-1), 0.08);
+    backdrop-filter: blur(8px);
   }
 
-  .cta {
-    margin-top: 2rem;
+  .highlights {
+    --fs: var(--font-size-sm);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+
+    li {
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(var(--rgb-brand-1), 0.14);
+      box-shadow: 0 10px 24px rgba(var(--rgb-brand-1), 0.08);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+
+  .cta,
+  .cta-alt {
+    margin-top: 0;
   }
 
   [data-gl-place] {
-    --d: 1;
-    --s: 24rem;
-    margin-top: -2rem;
-
-    @media (--mq-desktop-lg) {
-      --s: 22rem;
-    }
-
-    @media (--mq-tablet) {
-      margin: 0;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin: 0 auto;
-      right: 0;
-      width: 20rem;
-      transform: translateY(-60%);
-    }
-
-    @media (--mq-tablet-sm) {
-      --s: 20rem;
-    }
+    display: none;
   }
 </style>

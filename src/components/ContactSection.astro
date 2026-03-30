@@ -1,0 +1,154 @@
+---
+import Button from "./Button.astro";
+import type { Link } from "../types";
+
+interface SocialLink extends Link {
+  description: string;
+  tag: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  primaryCta?: Link;
+  socials: SocialLink[];
+}
+
+const { title, subtitle, primaryCta, socials } = Astro.props;
+---
+
+<div class="sy-contact">
+  <div class="u-container wrap">
+    <div class="intro">
+      <p class="eyebrow">Contacto y redes</p>
+      <h2 class="u-heading title">{title}</h2>
+      <p class="u-text subtitle">{subtitle}</p>
+      {primaryCta ? <Button {...primaryCta} arrow class="cta" revealable={false} /> : null}
+    </div>
+
+    <div class="grid">
+      {
+        socials.map((item) => (
+          <a class="card" href={item.url} target="_blank" rel="noreferrer">
+            <span class="tag">{item.tag}</span>
+            <h3 class="u-text card-title">{item.title}</h3>
+            <p class="u-text card-description">{item.description}</p>
+            <span class="link">Abrir enlace</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .sy-contact {
+    padding: 4rem 0 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr;
+    gap: 1.5rem;
+
+    @media (--mq-tablet) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .intro,
+  .card {
+    padding: 1.3rem;
+    border-radius: 1.4rem;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(var(--rgb-brand-3), 0.92) 100%
+    );
+    border: 1px solid rgba(var(--rgb-brand-1), 0.14);
+    box-shadow: 0 20px 50px rgba(var(--rgb-brand-1), 0.08);
+  }
+
+  .eyebrow {
+    --fs: var(--font-size-sm);
+    display: inline-flex;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(var(--rgb-brand-1), 0.1);
+    color: var(--color-brand-5);
+    font-weight: 700;
+  }
+
+  .title {
+    --fs: 2.5rem;
+    --lh: 1.05;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    margin: 0.85rem 0 0;
+    color: var(--color-text-alt);
+    max-width: 32rem;
+  }
+
+  .cta {
+    margin-top: 1.2rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (--mq-phone) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    text-decoration: none;
+    color: inherit;
+    transition:
+      transform 0.25s var(--ease-out-cubic),
+      box-shadow 0.25s var(--ease-out-cubic);
+  }
+
+  .card:hover,
+  .card:focus {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 60px rgba(var(--rgb-brand-1), 0.14);
+  }
+
+  .tag {
+    display: inline-flex;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(var(--rgb-brand-1), 0.12);
+    color: var(--color-brand-1);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-title {
+    --fs: 1rem;
+    --fw: 700;
+    margin: 0;
+  }
+
+  .card-description {
+    --fs: var(--font-size-sm);
+    color: var(--color-text-alt);
+    margin: 0.65rem 0 1rem;
+  }
+
+  .link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-brand-5);
+  }
+</style>

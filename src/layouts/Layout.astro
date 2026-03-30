@@ -14,6 +14,7 @@ const t = useTranslations();
 
 const links = [
   { title: "Inicio", url: "#inicio" },
+  { title: "Equipo", url: "#equipo" },
   { title: "Servicios", url: "#servicios" },
   { title: "Proceso", url: "#proceso" },
   { title: "Contacto", url: "#contacto" },
@@ -34,14 +35,20 @@ const links = [
     <Header
       logoUrl="#inicio"
       logoAlt="Treetech Solutions"
+      logoSrc="/LogoHorizontal.png"
       links={links}
-      link1={{ title: "Servicios", url: "#soluciones" }}
+      link1={{ title: "WhatsApp", url: "#contacto" }}
       link2={{ title: "Agenda una asesoría", url: "#contacto" }}
     />
     <main id="main">
       <slot />
     </main>
-    <Footer logoUrl="#inicio" logoAlt="Treetech Solutions" links={links} />
+    <Footer
+      logoUrl="#inicio"
+      logoAlt="Treetech Solutions"
+      logoSrc="/LogoVertical.png"
+      links={links}
+    />
     <SmoothScroll />
   </body>
 </html>

@@ -46,7 +46,14 @@ const { title, text, cta, images, marqueeTexts } = Astro.props;
     z-index: 9;
     padding: 2rem;
     border-radius: 1.5rem;
-    backdrop-filter: blur(6px) saturate(1.05);
+    backdrop-filter: blur(10px) saturate(1.08);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(var(--rgb-brand-3), 0.85) 100%
+    );
+    border: 1px solid rgba(var(--rgb-brand-1), 0.12);
+    box-shadow: 0 24px 60px rgba(var(--rgb-brand-1), 0.08);
 
     @media (--mq-tablet) {
       gap: 2rem;
@@ -70,15 +77,17 @@ const { title, text, cta, images, marqueeTexts } = Astro.props;
   }
 
   .title {
-    --fs: 2rem;
-    --fw: 600;
+    --fs: 2.2rem;
+    --fw: 700;
     --lh: 1;
     max-width: 10em;
     margin-bottom: 1rem;
+    text-wrap: balance;
   }
 
   .text {
     max-width: 25em;
+    color: var(--color-text-alt);
   }
 
   .cta {

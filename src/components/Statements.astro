@@ -66,12 +66,12 @@ const { items } = Astro.props;
     flex-direction: column;
 
     &:nth-child(2) {
-      background: var(--color-brand-1);
-      color: var(--color-brand-3);
+      background: linear-gradient(135deg, var(--color-brand-5) 0%, var(--color-brand-1) 100%);
+      color: var(--color-white);
     }
 
     &:nth-child(3) {
-      background: var(--color-brand-3);
+      background: linear-gradient(180deg, var(--color-brand-3) 0%, var(--color-white) 100%);
     }
   }
 
@@ -80,14 +80,25 @@ const { items } = Astro.props;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 1rem;
+    max-width: 48rem;
+    padding: 2rem 1.4rem;
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(var(--rgb-brand-1), 0.12);
+    box-shadow: 0 20px 55px rgba(var(--rgb-brand-1), 0.08);
+    backdrop-filter: blur(10px);
   }
 
   h2 {
     --fs: 3rem;
-    --lh: 1.3;
+    --lh: 1.2;
+    margin: 0;
+    text-wrap: balance;
   }
 
   p {
     max-width: 40em;
+    margin: 0;
   }
 </style>

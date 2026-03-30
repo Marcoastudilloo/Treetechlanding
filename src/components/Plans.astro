@@ -4,10 +4,6 @@ import type { Link } from "../types";
 
 interface Item {
   title: string;
-  price: {
-    amount: string;
-    duration: string;
-  };
   link: Link;
   features: {
     title: string;
@@ -38,12 +34,6 @@ const { title, subtitle, items } = Astro.props;
               <h3 class="u-text plan-title" data-sy-reveal="words">
                 {item.title}
               </h3>
-              <p class="u-heading price">
-                <span data-sy-reveal="words">{item.price.amount}</span>
-                <span class="duration u-text" data-sy-reveal="words">
-                  /{item.price.duration}
-                </span>
-              </p>
               <ul class="u-text features">
                 {item.features.map((feat) => (
                   <li
@@ -98,6 +88,7 @@ const { title, subtitle, items } = Astro.props;
     text-align: center;
     text-transform: uppercase;
     margin-bottom: 0.1em;
+    letter-spacing: 0.03em;
   }
 
   .subtitle {
@@ -120,24 +111,32 @@ const { title, subtitle, items } = Astro.props;
   }
 
   .plan {
-    border-radius: 1rem;
-    max-width: 20rem;
+    border-radius: 1.25rem;
+    max-width: 21rem;
     width: 100%;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 18px 45px rgba(var(--rgb-brand-1), 0.09);
     position: relative;
     padding: 2px;
-    background: var(--color-white);
+    background: rgba(255, 255, 255, 0.9);
     overflow: hidden;
+    transition:
+      transform 0.3s var(--ease-out-cubic),
+      box-shadow 0.3s var(--ease-out-cubic);
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 55px rgba(var(--rgb-brand-1), 0.14);
+    }
 
     &:last-child {
       background: transparent;
       &:after {
         background: linear-gradient(
           135deg,
-          var(--color-brand-3) 0%,
+          var(--color-brand-5) 0%,
           var(--color-brand-1) 100%
         );
-        border-radius: 1rem;
+        border-radius: 1.25rem;
         content: "";
         height: 200%;
         width: 200%;
@@ -151,14 +150,19 @@ const { title, subtitle, items } = Astro.props;
   }
 
   .plan-inner {
-    background: var(--color-white);
-    border-radius: 0.9rem;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(var(--rgb-brand-3), 0.9) 100%
+    );
+    border-radius: 1.15rem;
     padding: 2rem;
+    min-height: 100%;
   }
 
   .plan-title {
     --fs: var(--font-size-md);
-    --fw: 500;
+    --fw: 700;
   }
 
   .price {

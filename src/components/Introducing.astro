@@ -6,14 +6,21 @@ interface Props {
   title: string;
   text: string;
   cta?: Link;
+  logoSrc?: string;
+  logoAlt?: string;
 }
 
-const { title, text, cta } = Astro.props;
+const { title, text, cta, logoSrc, logoAlt = "" } = Astro.props;
 ---
 
 <div class="sy-introducing">
   <div class="u-container container">
     <div class="inner">
+      {
+        logoSrc ? (
+          <img class="logo-mark" src={logoSrc} alt={logoAlt} loading="lazy" decoding="async" />
+        ) : null
+      }
       <h2 class="u-heading title" data-sy-reveal="words">{title}</h2>
       <p class="u-text" data-sy-reveal="lines">
         {text}
@@ -33,27 +40,44 @@ const { title, text, cta } = Astro.props;
   .inner {
     position: relative;
     z-index: 9;
-    max-width: 50rem;
+    max-width: 52rem;
     margin: 0 auto;
-    padding: 1rem;
+    padding: 2rem 1.5rem;
     text-align: center;
     gap: 1rem;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    border-radius: 1.5rem;
-    backdrop-filter: blur(6px) saturate(1.05);
+    border-radius: 1.75rem;
+    backdrop-filter: blur(10px) saturate(1.1);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(var(--rgb-brand-3), 0.82) 100%
+    );
+    border: 1px solid rgba(var(--rgb-brand-1), 0.12);
+    box-shadow: 0 24px 60px rgba(var(--rgb-brand-1), 0.08);
+  }
+
+  .logo-mark {
+    width: min(8.5rem, 32vw);
+    height: auto;
+    display: block;
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 12px 24px rgba(var(--rgb-brand-1), 0.18));
   }
 
   h2 {
     --fs: 3rem;
-    --lh: 1.1;
-    max-width: 20em;
+    --lh: 1.05;
+    max-width: 18em;
+    text-wrap: balance;
   }
 
   p {
     max-width: 40em;
+    color: var(--color-text-alt);
   }
 
   [data-gl-place] {

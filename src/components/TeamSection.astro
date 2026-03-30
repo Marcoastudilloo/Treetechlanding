@@ -1,0 +1,239 @@
+---
+interface Member {
+  name: string;
+  area: string;
+  role: string;
+  summary: string;
+  focus: string[];
+  photoSrc?: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  members: Member[];
+}
+
+const initialsOf = (name: string) =>
+  name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+const { title, subtitle, members } = Astro.props;
+---
+
+<div class="sy-team">
+  <div class="u-container">
+    <div class="heading">
+      <p class="eyebrow">Nuestro equipo</p>
+      <h2 class="u-heading title">{title}</h2>
+      <p class="u-text subtitle">{subtitle}</p>
+    </div>
+
+    <div class="grid">
+      {
+        members.map((member, index) => (
+          <article class="card">
+            <div class="card-top">
+              <div class="person">
+                <div class="avatar">
+                  {
+                    member.photoSrc ? (
+                      <img src={member.photoSrc} alt={member.name} loading="lazy" decoding="async" />
+                    ) : (
+                      <span>{initialsOf(member.name)}</span>
+                    )
+                  }
+                </div>
+
+                <div>
+                  <p class="name">{member.name}</p>
+                  <p class="area">{member.area}</p>
+                </div>
+              </div>
+              <span class="badge">0{index + 1}</span>
+            </div>
+
+            <h3 class="u-text role">{member.role}</h3>
+            <p class="u-text summary">{member.summary}</p>
+
+            <ul class="focus u-text">
+              {member.focus.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .sy-team {
+    padding: 4rem 0 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .heading {
+    text-align: center;
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+  }
+
+  .eyebrow {
+    --fs: var(--font-size-sm);
+    display: inline-flex;
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(var(--rgb-brand-1), 0.1);
+    color: var(--color-brand-5);
+    font-weight: 700;
+  }
+
+  .title {
+    --fs: 2.8rem;
+    --lh: 1.05;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    max-width: 38rem;
+    margin: 0.9rem auto 0;
+    color: var(--color-text-alt);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media (--mq-desktop-sm) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (--mq-tablet-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    min-height: 100%;
+    padding: 1.1rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(var(--rgb-brand-3), 0.9) 100%
+    );
+    border: 1px solid rgba(var(--rgb-brand-1), 0.14);
+    box-shadow: 0 18px 40px rgba(var(--rgb-brand-1), 0.08);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-brand-5) 0%, var(--color-brand-1) 100%);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-brand-5) 0%, var(--color-brand-1) 100%);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  .area {
+    margin: 0.15rem 0 0;
+    color: var(--color-text-alt);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .role {
+    --fs: 1rem;
+    --fw: 700;
+    margin: 0;
+  }
+
+  .summary {
+    --fs: var(--font-size-sm);
+    color: var(--color-text-alt);
+    margin: 0.7rem 0 0;
+  }
+
+  .focus {
+    --fs: var(--font-size-xs);
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--color-text);
+
+      &::before {
+        content: "";
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 999px;
+        background: var(--color-brand-1);
+        display: block;
+        flex-shrink: 0;
+      }
+    }
+  }
+</style>
